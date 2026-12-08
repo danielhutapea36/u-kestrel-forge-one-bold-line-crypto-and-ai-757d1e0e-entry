@@ -18,7 +18,7 @@ The line commits to a concrete outcome — the top liquidity provider on a leadi
 python3 main.py
 ```
 
-`main.py` (Python 3.13, standard library only, deterministic) writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), validates the competition gate (UTF-8 text, 1 to 200 characters, not only whitespace, a single line, no control characters), and proves the write with a byte-level read-back check. Run `python3 main.py --self-test` for the 15-case gate test suite.
+`main.py` (Python 3.13, standard library only, deterministic) writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), validates the competition gate (UTF-8 text, 1 to 200 characters, not only whitespace, a single line, no control characters), and proves the write with a byte-level read-back check. Run `python3 main.py --self-test` for the 16-case gate test suite.
 
 ---
 

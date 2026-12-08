@@ -51,6 +51,8 @@ def validate(text):
             raise ValueError("entry holds a control character")
     if "  " in text:
         raise ValueError("entry holds a double space")
+    if "2027" not in text:
+        raise ValueError("entry does not name the year 2027")
     if text[-1] not in TERMINATORS:
         raise ValueError("entry does not end with terminal punctuation")
     if not any(char.isalpha() for char in text):
@@ -87,8 +89,8 @@ def self_test():
     cases = [
         ("the line itself", LINE, True),
         ("one-char minimum", "x", False),          # no terminal punctuation
-        ("one-char minimum ok", "x.", True),
-        ("200-char boundary", "a" * 199 + ".", True),
+        ("short line naming 2027", "In 2027.", True),
+        ("200-char boundary", "a" * 195 + "2027" + ".", True),
         ("201 chars", "a" * 200 + ".", False),
         ("empty", "", False),
         ("whitespace only", "   ", False),
@@ -98,6 +100,7 @@ def self_test():
         ("control character", "Bad\x01line.", False),
         ("double space", "Two  spaces here.", False),
         ("no terminal punctuation", "No full stop at the end", False),
+        ("no year 2027", "A prediction with no year in it.", False),
         ("no letters", "12345.", False),
         ("line plus newline", LINE + "\n", False),
     ]
